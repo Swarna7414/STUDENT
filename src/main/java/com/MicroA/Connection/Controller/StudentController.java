@@ -5,9 +5,11 @@ import com.MicroA.Connection.Model.Student;
 import com.MicroA.Connection.Service.StudentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -18,13 +20,9 @@ public class StudentController {
     @Autowired
     private StudentService studentService;
 
-
-
-
-
     @PostMapping("/create")
-    public ResponseEntity<Student> createStudent(@RequestBody Student student){
-        return ResponseEntity.ok(studentService.createStudent(student));
+    public Student createStudent(@RequestBody Student student){
+        return studentService.createStudent(student);
     }
 
     @GetMapping("/get/{id}")
@@ -46,5 +44,10 @@ public class StudentController {
     public ResponseEntity<String> deleteStudent(@PathVariable Long id){
         studentService.deleteById(id);
         return ResponseEntity.ok("Studet deleted");
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<Student>> getAllStudents(){
+        return ResponseEntity.status(HttpStatus.OK).body(studentService.getAll());
     }
 }

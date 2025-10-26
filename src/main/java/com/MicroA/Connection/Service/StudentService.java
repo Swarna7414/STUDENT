@@ -5,6 +5,7 @@ import com.MicroA.Connection.Repository.StudentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -40,6 +41,10 @@ public class StudentService {
         existing.setGrades(student.getGrades());
 
         return studentRepository.save(existing);
+    }
+
+    public List<Student> getAll(){
+        return studentRepository.findAll();
     }
 
     public void deleteById(Long id){

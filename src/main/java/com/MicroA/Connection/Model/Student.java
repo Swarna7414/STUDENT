@@ -9,9 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 @Entity
-@Table(name = "students",uniqueConstraints = {
-        @UniqueConstraint(columnNames ="email")
-} )
+@Table(name = "students")
 @Setter
 @Getter
 public class Student {
@@ -22,7 +20,7 @@ public class Student {
 
     private String name;
 
-    @Column(name = "email", unique = true)
+    @Column(name = "email")
     private String email;
 
     @Column(name = "age")
@@ -39,6 +37,5 @@ public class Student {
     @MapKeyColumn(name = "subject")
     @Column(name = "grade")
     private Map<String, String> grades;
-
 
 }
